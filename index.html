@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D'Juans | Booking</title>
+  <meta name="description" content="D'Juans — live variety music for weddings, corporate events, festivals. Book us for your next event.">
+  <style>
+	html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font: 17px/1.6 system-ui, sans-serif;
+      color: #fff;
+      background: #000;
+    }
+    a { color: #e63946; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Fixed Logo ── */
+    .logo-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+      opacity: 0.2;
+      z-index: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ── All content sits on top ── */
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container { max-width: 80%; margin: 0 auto; padding: 0 80px 40px; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: auto; 
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 8px; }
+    .hero p { font-size: 1.2rem; opacity: .8; }
+    .hero img {
+  width: 400px;
+  height: 300px;     
+  object-fit: cover;
+  object-position: center;
+}   
+    .hero .cta {
+      display: inline-block; margin-top: 24px;
+      background: #e63946; color: #fff;
+      padding: 12px 32px; border-radius: 6px; font-weight: 600;
+    }
+    .hero .cta:hover { background: #c1121f; text-decoration: none; }
+
+    /* ── Sections ── */
+    section { margin-bottom: 60px; 
+              margin-top: 0; }
+    h2 { font-size: 1.6rem; margin-bottom: 16px; border-bottom: 2px solid #e63946; display: inline-block; }
+
+    /* ── Carousel ── */
+    .carousel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .carousel-viewport {
+      flex: 1;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 12px;
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+    .carousel-track img {
+      flex: 0 0 calc(16.66% - 8px);
+      border-radius: 8px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+    .carousel-track img:hover {
+      transform: scale(1.05);
+    }
+    .video-track iframe {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 337px;
+      border: 0;
+      border-radius: 8px;
+      pointer-events: auto;
+    }
+    .carousel-btn {
+      background: #e63946;
+      color: #fff;
+      border: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .carousel-btn:hover { background: #c1121f; }
+
+    /* ── Lineup ── */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .lineup-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .lineup-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .member { text-align: center; }
+    .member-name { font-weight: 700; margin-bottom: 8px; font-size: 1rem; }
+    .member img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+    .member img:hover {
+      transform: scale(1.08);
+    }
+    .member-role { opacity: .6; font-size: .85rem; margin-top: 8px; font-weight: 700; }
+
+    /* ── Shows ── */
+    .show { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #333; }
+    .show .date { font-weight: 700; min-width: 100px; }
+    .show .venue { flex: 1; }
+    .show .city { opacity: .6; }
+
+    /* ── Booking Form ── */
+    .booking-form { background: #111; border: 1px solid #333; border-radius: 10px; padding: 28px; max-width: 560px; }
+    .booking-form label { display: block; font-weight: 600; margin-bottom: 4px; margin-top: 16px; }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      width: 100%; padding: 10px; border: 1px solid #444; border-radius: 6px; font-size: 1rem;
+      background: #1a1a1a; color: #fff;
+    }
+    .booking-form textarea { min-height: 100px; resize: vertical; }
+    .booking-form button {
+      margin-top: 20px; background: #e63946; color: #fff;
+      border: 0; padding: 12px 32px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .booking-form button:hover { background: #c1121f; }
+
+    /* ── Footer ── */
+    footer { text-align: center; padding: 30px 20px; opacity: .5; font-size: .9rem; }
+
+    /* ── Video size ── */
+    #music .carousel { max-width: 600px; margin: 0; }
+    #photos .carousel { max-width: 700px; margin: 0; } 
+
+/* ── Mobile (portrait) ── */
+@media (max-width: 768px) {
+  .container { padding: 20px 16px; max-width: 100%; }
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1.5rem; margin-top: 30px; }
+  .carousel-track img { flex: 0 0 calc(50% - 6px); }
+  .video-track iframe { height: 200px; }
+  #music .carousel { max-width: 100%; }
+  #photos .carousel { max-width: 100%; }
+  .booking-form { padding: 16px; }
+  .show { flex-wrap: wrap; }
+  .show .date { min-width: 80px; }
+  nav a { margin: 0 6px; font-size: .85rem; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 16px 12px; }
+  .hero h1 { font-size: 4rem; margin-bottom: 8px; }
+  .carousel-track img { flex: 0 0 100%; }
+  .video-track iframe { height: 160px; }
+  .carousel-btn { width: 28px; height: 28px; font-size: 1rem; }
+}   
+  
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ FIXED LOGO ═══════════ -->
+<img class="logo-bg" src="bandlogo.png" alt="">
+
+<!-- ═══════════ ALL CONTENT ═══════════ -->
+<div class="content">
+<nav style="position:sticky;top:0;z-index:10;background:rgba(0,0,0,.9);text-align:center;padding:12px 0;backdrop-filter:blur(8px);">
+  <a href="#about" style="margin:0 10px;">About</a>
+  <a href="#lineup" style="margin:0 10px;">Band</a>
+  <a href="#music" style="margin:0 10px;">Music</a>
+  <a href="#photos" style="margin:0 10px;">Photos</a>
+  <a href="#shows" style="margin:0 10px;">Shows</a>
+  <a href="#booking" style="margin:0 10px;color:#e63946;font-weight:700;">Book Us</a>
+</nav>   
+
+  <!-- HERO -->
+  <div class="hero">
+  <img src="bandlogo.png" alt="D'Juans" style="width:600px; opacity:1;">
+</div>
+
+  <div class="container">
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        D'Juans is a six-piece band from Morden, Manitoba. We play
+  pop, rock, and OPM — from Dua Lipa to ABBA to your favourite
+  Filipino hits — keeping your guests singing along all night.
+      </p>
+<p style="margin-top:12px; opacity: 1;">
+    We perform at weddings, corporate events, festivals, and
+    community events across southern Manitoba.
+  </p>
+    </section>
+
+    <!-- LINEUP -->
+    <section id="lineup">
+      <h2>The Band</h2>
+      <div class="lineup-grid">
+        <div class="member">
+          <p class="member-name">Cathy</p>
+          <img src="photos/Cathy.jpg" alt="Cathy">
+          <p class="member-role">Vocals</p>
+        </div>
+        <div class="member">
+          <p class="member-name">Maeca</p>
+          <img src="photos/Maeca.jpg" alt="Maeca">
+          <p class="member-role">Vocals</p>
+        </div>
+        <div class="member">
+          <p class="member-name">RJ</p>
+          <img src="photos/RJ.jpg" alt="RJ">
+          <p class="member-role">Guitar/Vocals</p>
+        </div>
+        <div class="member">
+          <p class="member-name">Amos</p>
+          <img src="photos/Amos.jpg" alt="Amos">
+          <p class="member-role">Keyboard/Vocals</p>
+        </div>
+        <div class="member">
+          <p class="member-name">Topher</p>
+          <img src="photos/Topher.jpg" alt="Topher">
+          <p class="member-role">Bass</p>
+        </div>
+        <div class="member">
+          <p class="member-name">Carlo</p>
+          <img src="photos/Carlo2.jpg" alt="Carlo">
+          <p class="member-role">Drums</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC & VIDEO (carousel) -->
+    <section id="music">
+      <h2>Listen &amp; Watch</h2>
+      <div class="carousel">
+        <button class="carousel-btn prev" onclick="moveCarousel('video-track', -1)">&#10094;</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track video-track" id="video-track">
+            <iframe src="https://www.youtube.com/embed/g39QbCiwBUA" title="You to me are Everything" loading="lazy"></iframe>
+            <iframe src="https://www.youtube.com/embed/E8FOS3IN3sQ" title="What's Up" loading="lazy"></iframe>
+            <iframe src="https://www.youtube.com/embed/z-b-W1KJoZ0" title="Mama Mia" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/l3gvdB_fjlE" title="So Young" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/SOcNAgiqJMA" title="Last Christmas" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/WG940eckL3M" title="I will Survive" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/Ni7ytfplfdA" title="Don't Start Now" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/0fOL6bzsCUg" title="Dancing Queen" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/lNl2OvYmC4w" title="Collide" loading="lazy"></iframe>
+	    <iframe src="https://www.youtube.com/embed/BurPFUVKLcM" title="Bonggahan X SumayawSumunod" loading="lazy"></iframe>
+          </div>
+        </div>
+        <button class="carousel-btn next" onclick="moveCarousel('video-track', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- PHOTOS (carousel) -->
+    <section id="photos">
+      <h2>Photos</h2>
+      <div class="carousel">
+        <button class="carousel-btn prev" onclick="moveCarousel('photo-track', -1)">&#10094;</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="photo-track">
+            <img src="photos/Live1.jpg" alt="D'Juans playing for Winkler Summer Picnic">
+            <img src="photos/Live2.jpg" alt="D'Juans playing at Access Event Center RRVP and I am Catholic Winkler Christmas Event">
+            <img src="photos/Live3.jpg" alt="D'Juans getting Ready for the Event">
+            <img src="photos/Live4.jpg" alt="D'Juans playing for Regional Connections">
+            <img src="photos/Live5.jpg" alt="D'Juans played Christmas Carols at Mr.Henry Siemens House, City of Winkler's MAyor">
+            <img src="photos/Live6.jpg" alt="D'Juans live">
+          </div>
+        </div>
+        <button class="carousel-btn next" onclick="moveCarousel('photo-track', 1)">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- SHOWS -->
+    <section id="shows">
+<h2>What People Say</h2>
+  <blockquote style="opacity:.8; font-style:italic; max-width:500px; margin:0 auto 24px;">
+    "The band kept our entire wedding on the dance floor from
+    dinner until 1 AM. Absolutely incredible."
+    <cite style="display:block; margin-top:8px; font-style:normal; opacity:.6;">— Sarah &amp; Mike, Wedding, Winkler</cite>
+  </blockquote>
+  <blockquote style="opacity:.8; font-style:italic; max-width:500px; margin:0 auto;">
+    "They read the room perfectly — knew when to pump it up
+    and when to let people mingle. Best hire we made."
+    <cite style="display:block; margin-top:8px; font-style:normal; opacity:.6;">— Dave, Corporate Gala, Morden</cite>
+  </blockquote>
+</section>
+  <h2>Upcoming</h2>
+  <p style="opacity:.6; margin-bottom:16px;">Check back soon — we're booking now!</p>
+
+  <h2 style="margin-top:32px;">Recent Shows</h2>
+<div class="show">
+  	<span class="date">December 13</span>
+  	<span class="event">Christmas Carols with RRVP and I am Catholic Winkler</span>
+  	<span class="venue">at Mayor Henry Siemen's Home</span>
+  	<span class="city">Winkler, MB</span>
+  </div> 	
+
+<div class="show">
+  	<span class="date">December 6</span>
+  	<span class="event">RRV Pinoy and I am Catholic Winkler Christmas Party/Band Fest</span>
+  	<span class="venue">at Access Event Center</span>
+  	<span class="city">Morden, MB</span>
+  </div> 
+
+<div class="show">
+  	<span class="date">August 15</span>
+  	<span class="event">Winkler Summer Picnic 2026</span>
+  	<span class="venue">at Triple E Main Stage</span>
+  	<span class="city">Winkler, MB</span>
+  </div> 
+
+ <div class="show">
+  	<span class="date">July 26</span>
+  	<span class="event">Saint John the Evangelist Roman Catholic Church's Family Day</span>
+  	<span class="venue">at Morden Research Center</span>
+  	<span class="city">Morden, MB</span>
+  </div>
+
+ <div class="show">
+  	<span class="date">June 20</span>
+  	<span class="event">Regional Connection's World Refugee Day</span>
+  	<span class="venue">at Bethel Heritage Park</span>
+  	<span class="city">Winkler, MB</span>
+  </div>
+
+<div class="show">
+  	<span class="date">Jun 13</span>
+  	<span class="event">128th Philippine Independence Day Celebration</span>
+  	<span class="venue">at Morden Activity Friendship Center</span>
+  	<span class="city">Morden, MB</span>
+  </div>
+
+<div class="show">
+  	<span class="date">May 30</span>
+  	<span class="event">Regional Connection's Pay it Forward Community Food Drive</span>
+  	<span class="venue">at Morden Park, North Shelter</span>
+  	<span class="city">Morden, MB</span>
+  </div>  
+  <!-- ... -->
+</section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking">
+      <h2>Book Us</h2>
+      <form class="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone">
+
+        <label for="event-date">Event Date</label>
+        <input type="date" id="event-date" name="event_date">
+
+        <label for="venue">Venue / Location</label>
+        <input type="text" id="venue" name="venue">
+
+        <label for="event-type">Event Type</label>
+        <select id="event-type" name="event_type">
+          <option value="wedding">Wedding</option>
+          <option value="corporate">Corporate Event</option>
+          <option value="festival">Festival</option>
+          <option value="private">Private Party</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="message">Tell us more (set length, budget range, etc.)</label>
+        <textarea id="message" name="message"></textarea>
+
+        <button type="submit">Send Booking Request</button>
+      </form>
+    </section>
+
+  </div><!-- /.container -->
+
+  <footer>
+  <a href="https://www.facebook.com/share/1Fv7M54FKy/" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-bottom:10px;">
+    <img src="facebook.png" alt="Facebook" style="width:64px;height:64px;">
+  </a>
+  <p>&copy; 2026 D'Juans &middot; <a href="mailto:aireenasilo02@gmail.com">aireenasilo02@gmail.com</a></p>
+</footer>
+
+</div><!-- /.content -->
+
+<script>
+function moveCarousel(trackId, dir) {
+  const track = document.getElementById(trackId);
+  const isVideo = track.classList.contains('video-track');
+  const visible = 1;
+  const children = track.children;
+  const total = children.length;
+  if (total <= visible) return;
+
+  let index = parseInt(track.dataset.index || '0');
+  index += dir;
+  if (index < 0) index = total - visible;
+  if (index > total - visible) index = 0;
+  track.dataset.index = index;
+
+  const itemWidth = children[0].offsetWidth + 12;
+  track.style.transform = 'translateX(-' + (index * itemWidth) + 'px)';
+}
+</script>
+
+</body>
+</html>
+html { scroll-behavior: smooth; }
+nav a { color: #fff; }
+nav a:hover { color: #e63946; text-decoration: none; }
