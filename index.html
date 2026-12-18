@@ -425,7 +425,7 @@
 
 </div><!-- /.content -->
 
-<script>
+<script defer>
 function moveCarousel(trackId, dir) {
   const track = document.getElementById(trackId);
   const isVideo = track.classList.contains('video-track');
@@ -442,6 +442,27 @@ function moveCarousel(trackId, dir) {
 
   const itemWidth = children[0].offsetWidth + 12;
   track.style.transform = 'translateX(-' + (index * itemWidth) + 'px)';
+}
+
+window.addEventListener('resize', () => {
+  const track = document.getElementById('photo-track');
+  track.style.transform = 'translateX(0)';
+  track.dataset.index = '0';
+});
+</script>   
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "name": "D'Juans",
+  "genre": ["Pop", "Rock", "OPM"],
+  "location": "Morden, Manitoba, Canada",
+  "url": "https://yoursite.com",
+  "sameAs": [
+    "https://www.facebook.com/YourPage"
+  ],
+  "email": "aireenasilo02@gmail.com"
 }
 </script>
 
