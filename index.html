@@ -171,8 +171,9 @@
 
 /* ── Mobile (portrait) ── */
 @media (max-width: 768px) {
+  .hero img { width: 250px; height: auto; }
   .container { padding: 20px 16px; max-width: 100%; }
-  .hero h1 { font-size: 2rem; }
+  .hero h1 { font-size: 1.5rem; }
   .hero p { font-size: 1.5rem; margin-top: 30px; }
   .carousel-track img { flex: 0 0 calc(50% - 6px); }
   .video-track iframe { height: 200px; }
@@ -181,15 +182,25 @@
   .booking-form { padding: 16px; }
   .show { flex-wrap: wrap; }
   .show .date { min-width: 80px; }
+  .show .date { flex-basis: 100%; }
+  .show .event { flex-basis: 100%; margin-bottom: 4px; }
+  .show .venue { flex-basis: 100%; }
+  .show .city { flex-basis: auto; }
+  .carousel { flex-wrap: wrap; }
+  .carousel-viewport { order: 1; flex-basis: 100%; }
+  .carousel-btn.prev { order: 0; }
+  .carousel-btn.next { order: 2; }
   nav a { margin: 0 6px; font-size: .85rem; }
 }
 
 @media (max-width: 480px) {
   .container { padding: 16px 12px; }
-  .hero h1 { font-size: 4rem; margin-bottom: 8px; }
+  .hero h1 { font-size: 1.5rem; margin-bottom: 8px; }
   .carousel-track img { flex: 0 0 100%; }
   .video-track iframe { height: 160px; }
   .carousel-btn { width: 28px; height: 28px; font-size: 1rem; }
+   nav { padding: 8px 0; }
+   nav a { margin: 0 4px; font-size: .8rem; }
 }   
   
   </style>
@@ -212,7 +223,7 @@
 
   <!-- HERO -->
   <div class="hero">
-  <img src="bandlogo.png" alt="D'Juans" style="width:600px; opacity:1;">
+ <img src="bandlogo.png" alt="D'Juans" style="opacity:1;">
 </div>
 
   <div class="container">
